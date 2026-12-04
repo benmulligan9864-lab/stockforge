@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: stockforge
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_PATH
+        value: /var/data/stockforge.sqlite
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+    disk:
+      name: stockforge-data
+      mountPath: /var/data
+      sizeGB: 1

@@ -1,0 +1,1 @@
+# StockForge uses only Python's standard library, so there is nothing to install.

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05080b">
+<meta name="description" content="StockForge: a multiplayer stock market game with 110 companies, fake money and real bragging rights.">
+<title>StockForge</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=DM+Mono:wght@400;500&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="sfg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7dffd0"/><stop offset=".55" stop-color="#20d99a"/><stop offset="1" stop-color="#0a9466"/>
+    </linearGradient>
+    <symbol id="sflogo" viewBox="0 0 48 48">
+      <rect width="48" height="48" rx="11" fill="url(#sfg)"/>
+      <g fill="#04241a">
+        <rect x="15" y="19" width="4" height="6" rx="1"/><rect x="16.5" y="16" width="1" height="11"/>
+        <rect x="22" y="13" width="4" height="11" rx="1"/><rect x="23.5" y="10" width="1" height="16"/>
+        <rect x="29" y="8" width="4" height="16" rx="1"/><rect x="30.5" y="5" width="1" height="21"/>
+        <path d="M6 26h33v4c-5 .4-8 2.3-9.5 5H33v4H15v-4h3.5c-1.2-2.6-3.8-4.4-7.5-5C8 29.5 6.4 28.2 6 26z"/>
+      </g>
+      <circle cx="39" cy="9" r="2.2" fill="#fff"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#dashboard" aria-label="StockForge home"><svg><use href="#sflogo"/></svg><span class="word">STOCK<b>FORGE</b></span></a>
+    <span class="pill" id="mode"><i></i><span>Connecting</span></span>
+    <span class="spacer"></span>
+    <div class="idx"><span>SF100 index</span><strong id="h-idx">—</strong></div>
+    <div class="acct"><span id="h-name">Not trading yet</span><strong id="h-nw">—</strong></div>
+    <button class="btn ghost sm" id="logout" hidden style="color:var(--head-ink)">Log out</button>
+  </div>
+  <div class="tape" aria-label="Live prices"><div class="tape-in" id="tape"></div></div>
+</header>
+<nav class="tabs" aria-label="Sections">
+  <div class="wrap tabs-in" id="tabs"></div>
+</nav>
+<main class="wrap" id="main"></main>
+<div class="wrap foot"><svg><use href="#sflogo"/></svg>StockForge is a game. The companies are made up, the money is fake, and the bragging rights are very real.</div>
+<div id="modal"></div>
+<div class="toast" id="toast" hidden></div>
+
+<div class="modal" id="auth" hidden role="dialog" aria-modal="true" aria-labelledby="a-h">
+  <div class="panel">
+    <svg style="width:46px;height:46px"><use href="#sflogo"/></svg>
+    <h2 id="a-h" style="font-size:26px;margin-top:10px">Welcome to StockForge</h2>
+    <p class="muted" style="margin:6px 0 12px">Make an account to trade with everyone on the same market. It's all fake money.</p>
+    <div class="seg" role="group" aria-label="Account"><button type="button" data-auth="login" aria-pressed="true">Log in</button><button type="button" data-auth="register" aria-pressed="false">Sign up</button></div>
+    <form id="a-form">
+      <label class="f" for="a-user">Username</label><input class="in" id="a-user" autocomplete="username" maxlength="18" required placeholder="3–18 letters, numbers or _">
+      <label class="f" for="a-pass">Password</label><input class="in" id="a-pass" type="password" autocomplete="current-password" minlength="8" maxlength="72" required placeholder="At least 8 characters">
+      <button class="btn full" style="margin-top:14px" id="a-go">Log in</button>
+      <button type="button" class="btn ghost full" style="margin-top:8px" id="a-solo">Play solo without an account</button>
+      <div class="msg err" id="a-msg" role="alert"></div>
+    </form>
+  </div>
+</div>
+
+<script src="/online.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
